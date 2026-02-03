@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For My Love</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --cherry: #d0163a;
+      --cherry-deep: #79001e;
+      --soft-white: #fff9f9;
+      --silver: #dfe6f0;
+      --silver-soft: rgba(223, 230, 240, 0.5);
+      --ink: #19020a;
+      --text-soft: #f7e9ec;
+
+      --bg-gradient-1: #150006;
+      --bg-gradient-2: #450016;
+      --bg-gradient-3: #8b001f;
+
+      --max-width: 900px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    @media (max-width: 600px) {
+      html {
+        font-size: 15px;
+      }
+    }
+
+    body {
+      margin: 0;
+      font-family: "Playfair Display", serif;
+      color: var(--soft-white);
+      background: radial-gradient(circle at top, #2b000d 0, #090008 40%, #020006 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Background & particles */
+
+    .background-layer {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    .background-gradient {
+      position: absolute;
+      inset: -30%;
+      background: radial-gradient(circle at 15% 0%, rgba(223, 230, 240, 0.16), transparent 55%),
+                  radial-gradient(circle at 85% 100%, rgba(255, 255, 255, 0.1), transparent 55%),
+                  radial-gradient(circle at 50% 0%, rgba(208, 22, 58, 0.35), transparent 65%),
+                  linear-gradient(135deg, var(--bg-gradient-1), var(--bg-gradient-2), var(--bg-gradient-3));
+      background-size: 180% 180%;
+      filter: saturate(1.1);
+      animation: gradientShift 32s ease-in-out infinite alternate;
+    }
+
+    body.final-intense .background-gradient {
+      animation-duration: 24s;
+      filter: saturate(1.35) brightness(1.1);
+    }
+
+    @keyframes gradientShift {
+      0% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(-4%, 3%, 0); }
+      100% { transform: translate3d(4%, -3%, 0); }
+    }
+
+    .floating-hearts,
+    .sparkles,
+    .dust {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 1.4rem;
+      color: rgba(255, 255, 255, 0.18);
+      text-shadow: 0 0 6px rgba(255, 255, 255, 0.3),
+                   0 0 16px rgba(255, 120, 145, 0.4);
+      animation: floatHeart 18s linear infinite;
+      opacity: 0;
+    }
+
+    .heart::before {
+      content: "♥";
+    }
+
+    @keyframes floatHeart {
+      0%   { transform: translate3d(0, 100%, 0) scale(0.7); opacity: 0; }
+      10%  { opacity: 0.4; }
+      60%  { opacity: 0.5; }
+      100% { transform: translate3d(0, -120%, 0) scale(1.1); opacity: 0; }
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 0, rgba(255, 255, 255, 0) 70%);
+      box-shadow:
+        0 0 12px rgba(255, 255, 255, 0.7),
+        0 0 22px rgba(255, 255, 255, 0.45);
+      opacity: 0;
+      animation: twinkle 6s ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0; transform: translate3d(0, 0, 0) scale(0.5); }
+      40%      { opacity: 0.7; transform: translate3d(0, -3px, 0) scale(1); }
+      60%      { opacity: 0.3; }
+    }
+
+    .dust-particle {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.17) 0, transparent 60%);
+      filter: blur(1.3px);
+      opacity: 0;
+      animation: drift 24s linear infinite;
+    }
+
+    @keyframes drift {
+      0%   { transform: translate3d(0, 40%, 0); opacity: 0; }
+      25%  { opacity: 0.3; }
+      60%  { opacity: 0.12; }
+      100% { transform: translate3d(8%, -40%, 0); opacity: 0; }
+    }
+
+    /* Layout */
+
+    .page-content {
+      position: relative;
+      z-index: 1;
+      padding: 1.5rem 1.5rem 5rem;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .section {
+      position: relative;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 5rem 0 4rem;
+    }
+
+    .section.fullscreen {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    @media (max-width: 768px) {
+      .section {
+        padding: 4rem 0 3.2rem;
+      }
+    }
+
+    .section + .section {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 -32px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .section-inner {
+      padding: 0 0.5rem;
+    }
+
+    /* Typography */
+
+    .cursive {
+      font-family: "Great Vibes", cursive;
+      letter-spacing: 0.06em;
+    }
+
+    .section-title {
+      font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--silver-soft);
+      margin-bottom: 2.5rem;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .section-title::before,
+    .section-title::after {
+      content: "";
+      display: inline-block;
+      width: 32px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.55));
+      vertical-align: middle;
+      margin: 0 0.85rem;
+    }
+
+    .section-title::after {
+      background: linear-gradient(to left, transparent, rgba(255, 255, 255, 0.55));
+    }
+
+    p {
+      line-height: 1.7;
+      color: var(--text-soft);
+      font-weight: 400;
+      font-size: clamp(0.98rem, 1.7vw, 1.05rem);
+    }
+
+    .highlight {
+      color: var(--soft-white);
+      font-weight: 500;
+    }
+
+    .soft-glow {
+      text-shadow:
+        0 0 12px rgba(255, 255, 255, 0.4),
+        0 0 28px rgba(208, 22, 58, 0.7);
+    }
+
+    /* Music control */
+
+    .music-control {
+      position: fixed;
+      top: 1.1rem;
+      right: 1.2rem;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: radial-gradient(circle at 0 0, rgba(255, 255, 255, 0.33), rgba(255, 255, 255, 0.05));
+      border-radius: 999px;
+      padding: 0.35rem 0.85rem 0.35rem 0.6rem;
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.05),
+        0 10px 24px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(14px);
+    }
+
+    .music-indicator {
+      width: 7px;
+      height: 14px;
+      border-radius: 999px;
+      background: linear-gradient(to top, var(--cherry), var(--silver));
+      opacity: 0.45;
+      transform-origin: center bottom;
+    }
+
+    .music-control.playing .music-indicator {
+      animation: pulseMusic 1.6s ease-in-out infinite;
+      opacity: 1;
+    }
+
+    .music-control.muted .music-indicator {
+      opacity: 0.2;
+      background: linear-gradient(to top, #555, #999);
+      animation: none;
+    }
+
+    @keyframes pulseMusic {
+      0%, 100% { transform: scaleY(0.65); }
+      35%      { transform: scaleY(1.3); }
+      65%      { transform: scaleY(0.9); }
+    }
+
+    .music-button {
+      border: none;
+      background: none;
+      color: var(--soft-white);
+      font-size: 0.78rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      cursor: pointer;
+      padding: 0.05rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .music-button span.icon {
+      font-size: 0.9rem;
+    }
+
+    .music-note {
+      font-size: 0.85rem;
+      opacity: 0.7;
+    }
+
+    .music-hint {
+      position: fixed;
+      bottom: 1.1rem;
+      right: 1.2rem;
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.7);
+      background: rgba(0, 0, 0, 0.45);
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(16px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      z-index: 20;
+    }
+
+    .music-hint.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Opening scene */
+
+    .opening {
+      text-align: center;
+    }
+
+    .opening-tagline {
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.28em;
+      color: rgba(255, 249, 249, 0.65);
+      margin-bottom: 1.6rem;
+    }
+
+    .intro-text {
+      font-size: clamp(2.1rem, 4vw, 2.9rem);
+      max-width: 26ch;
+      margin: 0 auto 1.8rem;
+      color: var(--soft-white);
+      text-shadow:
+        0 0 16px rgba(255, 255, 255, 0.55),
+        0 0 40px rgba(208, 22, 58, 0.9),
+        0 0 70px rgba(0, 0, 0, 0.9);
+      letter-spacing: 0.08em;
+    }
+
+    .intro-text span {
+      opacity: 0;
+      filter: blur(6px);
+      display: inline-block;
+    }
+
+    .intro-subline {
+      margin-top: 1.2rem;
+      font-size: 0.95rem;
+      opacity: 0.75;
+    }
+
+    .heartbeat {
+      display: inline-block;
+      margin-top: 2.4rem;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-inline: auto;
+      color: rgba(255, 255, 255, 0.85);
+      box-shadow:
+        0 0 0 0 rgba(208, 22, 58, 0.4),
+        0 0 25px rgba(0, 0, 0, 0.9);
+      animation: heartbeatGlow 2.4s ease-in-out infinite;
+    }
+
+    .heartbeat::before {
+      content: "♥";
+      font-size: 1.2rem;
+    }
+
+    @keyframes heartbeatGlow {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow:
+          0 0 0 0 rgba(208, 22, 58, 0.4),
+          0 0 25px rgba(0, 0, 0, 0.9);
+      }
+      25% {
+        transform: scale(1.12);
+        box-shadow:
+          0 0 0 12px rgba(208, 22, 58, 0),
+          0 0 28px rgba(0, 0, 0, 0.95);
+      }
+      50% {
+        transform: scale(1.04);
+      }
+    }
+
+    .scroll-hint {
+      margin-top: 2rem;
+      font-size: 0.85rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.6);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      animation: floatHint 2.4s ease-in-out infinite;
+    }
+
+    .scroll-hint::after {
+      content: "﹀";
+      font-size: 1rem;
+      transform: translateY(1px);
+    }
+
+    @keyframes floatHint {
+      0%, 100% { transform: translateY(0); opacity: 0.9; }
+      50%      { transform: translateY(5px); opacity: 0.7; }
+    }
+
+    /* Scroll animations */
+
+    .fade-section,
+    .fade-line,
+    .promise-card,
+    .timeline-item,
+    .poem-block,
+    .final-message {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+      will-change: opacity, transform;
+    }
+
+    .visible {
+      opacity: 1 !important;
+      transform: translateY(0) !important;
+    }
+
+    /* Our Love in Words */
+
+    .love-paragraphs {
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+
+    .love-paragraphs p {
+      max-width: 44rem;
+      margin-inline: auto;
+    }
+
+    .love-paragraphs p strong {
+      color: var(--soft-white);
+      font-weight: 500;
+    }
+
+    /* Promises */
+
+    .promises-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.4rem;
+    }
+
+    @media (max-width: 900px) {
+      .promises-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .promises-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .promise-card {
+      position: relative;
+      background: radial-gradient(circle at top, rgba(255, 255, 255, 0.12), rgba(0, 0, 0, 0.82));
+      border-radius: 1.1rem;
+      padding: 1.3rem 1.1rem 1.3rem;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      box-shadow:
+        0 18px 32px rgba(0, 0, 0, 0.7),
+        0 0 0 1px rgba(255, 255, 255, 0.03);
+      cursor: default;
+      overflow: hidden;
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease, background 0.4s ease;
+    }
+
+    .promise-card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at 0 0, rgba(255, 255, 255, 0.12), transparent 50%);
+      opacity: 0;
+      transform: translate3d(-50%, -50%, 0);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+      pointer-events: none;
+    }
+
+    .promise-card:hover,
+    .promise-card.active {
+      transform: translateY(-6px);
+      box-shadow:
+        0 28px 52px rgba(0, 0, 0, 0.85),
+        0 0 0 1px rgba(255, 255, 255, 0.07);
+      border-color: rgba(255, 255, 255, 0.1);
+      background: radial-gradient(circle at top, rgba(255, 255, 255, 0.17), rgba(0, 0, 0, 0.9));
+    }
+
+    .promise-card:hover::before,
+    .promise-card.active::before {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .promise-tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: rgba(255, 255, 255, 0.68);
+      margin-bottom: 0.9rem;
+    }
+
+    .promise-text {
+      font-size: 0.98rem;
+      color: var(--soft-white);
+    }
+
+    /* Timeline Without Dates */
+
+    .timeline {
+      position: relative;
+      padding-bottom: 1rem;
+    }
+
+    .timeline-track {
+      position: relative;
+      max-width: 46rem;
+      margin: 0 auto;
+      padding-left: 1.5rem;
+    }
+
+    .timeline-track::before {
+      content: "";
+      position: absolute;
+      left: 0.55rem;
+      top: 0.4rem;
+      bottom: 0.4rem;
+      width: 1px;
+      background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.7),
+        rgba(255, 255, 255, 0.15),
+        rgba(255, 255, 255, 0.7)
+      );
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.2);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 1.6rem 0 0.5rem;
+    }
+
+    .timeline-item:first-child {
+      padding-top: 0;
+    }
+
+    .timeline-marker {
+      position: absolute;
+      left: -0.1rem;
+      top: 1.75rem;
+      width: 0.85rem;
+      height: 0.85rem;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 0, var(--cherry) 48%, transparent 65%);
+      box-shadow:
+        0 0 10px rgba(255, 255, 255, 0.85),
+        0 0 24px rgba(208, 22, 58, 0.9);
+    }
+
+    .timeline-heading {
+      font-size: 1rem;
+      color: var(--soft-white);
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .timeline-text {
+      font-size: 0.96rem;
+      color: rgba(247, 233, 236, 0.93);
+    }
+
+    /* Poetry Section */
+
+    .poems-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 2.3rem;
+      max-width: 44rem;
+      margin: 0 auto;
+    }
+
+    .poem-block {
+      padding: 1.8rem 1.4rem;
+      border-radius: 1.1rem;
+      background: radial-gradient(circle at top, rgba(255, 255, 255, 0.12), rgba(0, 0, 0, 0.85));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow:
+        0 18px 32px rgba(0, 0, 0, 0.75),
+        0 0 0 1px rgba(255, 255, 255, 0.02);
+    }
+
+    .poem-text {
+      font-family: "Playfair Display", serif;
+      font-weight: 700;
+      text-align: center;
+      font-size: clamp(1rem, 2.1vw, 1.1rem);
+      letter-spacing: 0.03em;
+      color: #fffdfd;
+    }
+
+    .poem-text span {
+      display: block;
+    }
+
+    .poem-wave {
+      animation: waveText 3.6s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    @keyframes waveText {
+      0%, 100% { transform: translateY(0); }
+      25%      { transform: translateY(-4px); }
+      50%      { transform: translateY(0); }
+      75%      { transform: translateY(3px); }
+    }
+
+    /* Final Message */
+
+    .final-section {
+      text-align: center;
+    }
+
+    .final-message {
+      max-width: 30rem;
+      margin: 0 auto;
+    }
+
+    .final-line-main {
+      font-size: clamp(1.9rem, 4vw, 2.4rem);
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      text-shadow:
+        0 0 18px rgba(255, 255, 255, 0.7),
+        0 0 32px rgba(208, 22, 58, 0.95),
+        0 0 65px rgba(0, 0, 0, 0.9);
+    }
+
+    .final-line-sub {
+      font-size: 0.98rem;
+      color: rgba(247, 233, 236, 0.9);
+    }
+
+    .final-flare {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 380px;
+      height: 380px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, rgba(255, 255, 255, 0.32), transparent 60%),
+        radial-gradient(circle, rgba(208, 22, 58, 0.7), transparent 70%);
+      opacity: 0;
+      filter: blur(5px);
+      pointer-events: none;
+      transition: opacity 2.4s ease, transform 2.4s ease, filter 2.4s ease;
+      z-index: -1;
+    }
+
+    body.final-intense .final-flare {
+      opacity: 0.92;
+      transform: translate(-50%, -50%) scale(1.12);
+      filter: blur(10px);
+    }
+
+    /* Utility */
+
+    .center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Background layers -->
+  <div class="background-layer">
+    <div class="background-gradient"></div>
+
+    <div class="floating-hearts">
+      <!-- 10 floating hearts -->
+      <span class="heart" style="left: 8%;  animation-delay: 0s;   animation-duration: 20s;"></span>
+      <span class="heart" style="left: 20%; animation-delay: 4s;   animation-duration: 23s;"></span>
+      <span class="heart" style="left: 32%; animation-delay: 8s;   animation-duration: 18s;"></span>
+      <span class="heart" style="left: 44%; animation-delay: 2s;   animation-duration: 25s;"></span>
+      <span class="heart" style="left: 56%; animation-delay: 10s;  animation-duration: 21s;"></span>
+      <span class="heart" style="left: 64%; animation-delay: 6s;   animation-duration: 19s;"></span>
+      <span class="heart" style="left: 74%; animation-delay: 1s;   animation-duration: 23s;"></span>
+      <span class="heart" style="left: 84%; animation-delay: 12s;  animation-duration: 20s;"></span>
+      <span class="heart" style="left: 92%; animation-delay: 15s;  animation-duration: 24s;"></span>
+      <span class="heart" style="left: 50%; animation-delay: 18s;  animation-duration: 26s;"></span>
+    </div>
+
+    <div class="sparkles">
+      <!-- a few sparkles -->
+      <span class="sparkle" style="top: 20%; left: 15%; animation-delay: 0s;"></span>
+      <span class="sparkle" style="top: 30%; left: 65%; animation-delay: 1.3s;"></span>
+      <span class="sparkle" style="top: 55%; left: 40%; animation-delay: 2.7s;"></span>
+      <span class="sparkle" style="top: 70%; left: 20%; animation-delay: 3.9s;"></span>
+      <span class="sparkle" style="top: 15%; left: 82%; animation-delay: 4.8s;"></span>
+      <span class="sparkle" style="top: 85%; left: 55%; animation-delay: 5.6s;"></span>
+      <span class="sparkle" style="top: 45%; left: 78%; animation-delay: 2.1s;"></span>
+    </div>
+
+    <div class="dust">
+      <!-- glowing dust -->
+      <span class="dust-particle" style="top: 80%; left: 5%; animation-delay: 0s;"></span>
+      <span class="dust-particle" style="top: 60%; left: 25%; animation-delay: 4s;"></span>
+      <span class="dust-particle" style="top: 50%; left: 50%; animation-delay: 8s;"></span>
+      <span class="dust-particle" style="top: 30%; left: 70%; animation-delay: 2s;"></span>
+      <span class="dust-particle" style="top: 20%; left: 90%; animation-delay: 6s;"></span>
+    </div>
+  </div>
+
+  <!-- Background music -->
+  <audio id="bg-music" src="cutee.mp3" loop preload="auto"></audio>
+
+  <!-- Music control -->
+  <div class="music-control muted" id="music-control">
+    <div class="music-indicator"></div>
+    <button class="music-button" id="music-toggle" aria-label="Toggle background music">
+      <span class="icon" id="music-icon">▶</span>
+      <span class="label" id="music-label">Music</span>
+      <span class="music-note">♪</span>
+    </button>
+  </div>
+
+  <div class="music-hint" id="music-hint">
+    tap to let the music in
+  </div>
+
+  <main class="page-content">
+    <!-- Opening Scene -->
+    <section id="opening" class="section fullscreen opening center">
+      <div class="section-inner">
+        <div class="opening-tagline">
+          TO   THE GIRL  WHO  FEELS  LIKE  HOME
+        </div>
+
+        <h1 class="intro-text cursive soft-glow" id="intro-text"
+            data-full-text="For  the  girl  who  turned  my  ordinary  life  into  poetry…">
+          <!-- letters injected by JS -->
+        </h1>
+
+        <p class="intro-subline fade-section">
+          Every beat of this page, every word on this screen, quietly spells your name.
+        </p>
+
+        <div class="heartbeat"></div>
+
+        <div class="scroll-hint">
+          scroll to continue
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Love in Words -->
+    <section id="love-words" class="section">
+      <div class="section-inner">
+        <h2 class="section-title fade-section">Our Love in Words</h2>
+
+        <div class="love-paragraphs">
+          <p class="fade-line">
+            Tum सौम्य, सरल, संपूर्ण-सी, Me  अतिरिक्त, आधा-सा नाम koi,
+           Tum मौन में भी अर्थ रचो,<strong>me शब्दों में खोया विराम koi🌟</strong>
+          </p>
+
+          <p class="fade-line">
+            Tum उजाले की चुप्पी, Me छाया में खोया सवाल koi,
+            <strong>Tum गीत में गूँजती धुन, Me शब्दों में बिखरा हाल koi.🌷</strong>
+          </p>
+
+          <p class="fade-line">
+           Tum बहती नीर की शांति, Me उथल-पुथल की धारा koi,
+            <strong>um सपनों का निर्मल पंख, Me आँखों में ख्वाबों का किनारा koi.💗</strong>.
+          </p>
+
+          <p class="fade-line">
+            Tum शांत सागर की गहराई, Me तैरता लहरों का किनारा koi,
+            <strong>Tum फूलों की महक में रस, Me काँटों में छुपा प्यारा koi.🥀</strong>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Promises Section -->
+    <section id="promises" class="section">
+      <div class="section-inner">
+        <h2 class="section-title fade-section">Promises to You</h2>
+
+        <div class="promises-grid">
+          <article class="promise-card">
+            <div class="promise-tag">Promise</div>
+            <div class="promise-text">
+              I’ll choose you, every single time on the easy days, on the hard days,
+              on the days in between🍂.
+            </div>
+          </article>
+
+          <article class="promise-card">
+            <div class="promise-tag">Promise</div>
+            <div class="promise-text">
+              In every universe, every timeline, every "what if" it's you. It's always you🌻.
+            </div>
+          </article>
+
+          <article class="promise-card">
+            <div class="promise-tag">Promise</div>
+            <div class="promise-text">
+              I will listen not just to your words, but to your silences, your pauses,
+              your unspoken "please stay.🥹"
+            </div>
+          </article>
+
+          <article class="promise-card">
+            <div class="promise-tag">Promise</div>
+            <div class="promise-text">
+              I'll hold your hand through the storms and through the quiet,
+              learning your fears and loving you right through them.
+            </div>
+          </article>
+
+          <article class="promise-card">
+            <div class="promise-tag">Promise</div>
+            <div class="promise-text">
+              I will make room for your dreams and stand beside you while you chase them,
+              proud of you every step of the way.
+            </div>
+          </article>
+
+          <article class="promise-card">
+            <div class="promise-tag">Promise</div>
+            <div class="promise-text">
+              I'll fight for us with softness, patience, and honesty—because what we have
+              is worth every effort.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline Without Dates -->
+    <section id="timeline" class="section timeline">
+      <div class="section-inner">
+        <h2 class="section-title fade-section">Moments Without Numbers</h2>
+
+        <div class="timeline-track">
+          <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-heading">The first time you felt like a familiar song</div>
+            <p class="timeline-text">
+              A simple conversation that should have been small talk,
+              but somehow turned into the kind of honesty I'd been searching for without knowing.
+              I went to sleep that night thinking, "I hope this never fades."
+            </p>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-heading">The moment your laugh rewrote my silence</div>
+            <p class="timeline-text">
+              We weren't doing anything cinematic just sharing stories,
+              tangled in comfortable chaos. But when you laughed, the room shifted.
+              For the first time in a long time, quiet didn't feel lonely.
+            </p>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-heading">The night the future started using "we"</div>
+            <p class="timeline-text">
+              Two tired hearts, talking about dreams in the soft glow of a late hour.
+              It wasn't a grand confession; it was gentle, almost shy 
+              the way "we" slipped into sentences and felt perfectly, impossibly right.
+            </p>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-heading">The quiet where our hearts learned the same rhythm</div>
+            <p class="timeline-text">
+              No music, no words just us, close enough to hear each other breathe.
+              The world outside stayed loud, but inside that little bubble of us,
+              everything slowed to the sound of two heartbeats syncing.
+            </p>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-heading">Every small forever in between</div>
+            <p class="timeline-text">
+              The shared coffees, the sleepy calls, the "text me when you're home."
+              They stitched themselves together into something bigger than a moment:
+              a soft, steady forever that feels like you.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Poetry of Love -->
+    <section id="poetry" class="section">
+      <div class="section-inner">
+        <h2 class="section-title fade-section">Poetry of Love</h2>
+
+        <div class="poems-wrapper">
+          <div class="poem-block poem-block-1">
+            <p class="poem-text poem-wave">
+              <span>you are the line</span>
+              <span>my heart keeps writing</span>
+              <span>even when the page</span>
+              <span>feels empty</span>
+            </p>
+          </div>
+
+          <div class="poem-block poem-block-2">
+            <p class="poem-text poem-wave">
+              <span>your name</span>
+              <span>is the softest place</span>
+              <span>my thoughts go</span>
+              <span>to rest</span>
+            </p>
+          </div>
+
+          <div class="poem-block poem-block-3">
+            <p class="poem-text poem-wave">
+              <span>between your hands</span>
+              <span>and my heartbeat</span>
+              <span>there is a promise</span>
+              <span>that never needs words</span>
+            </p>
+          </div>
+
+          <div class="poem-block poem-block-4">
+            <p class="poem-text poem-wave">
+              <span>if love</span>
+              <span>is a quiet universe</span>
+              <span>then every star</span>
+              <span>still spells you</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final Message -->
+    <section id="final" class="section fullscreen final-section center">
+      <div class="final-flare"></div>
+      <div class="section-inner">
+        <div class="final-message">
+          <div class="final-line-main final-message">
+            No matter what… I'm always yours.
+          </div>
+          <p class="final-line-sub final-message">
+            Through every high and every hurt, every distance and every doubt,
+            one thing will not move: <span class="highlight">my heart, standing quietly beside yours.</span>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // --- Background Music Logic ---
+    (function () {
+      const audio = document.getElementById("bg-music");
+      const musicControl = document.getElementById("music-control");
+      const musicToggle = document.getElementById("music-toggle");
+      const musicIcon = document.getElementById("music-icon");
+      const musicLabel = document.getElementById("music-label");
+      const musicHint = document.getElementById("music-hint");
+
+      let audioReady = false;
+      let userInteracted = false;
+      let baseVolume = 0.4;
+
+      function fadeVolume(target, duration = 2500) {
+        if (!audio) return;
+        target = Math.max(0, Math.min(1, target));
+        const start = audio.volume;
+        const startTime = performance.now();
+
+        function step(now) {
+          const elapsed = now - startTime;
+          const t = Math.min(1, elapsed / duration);
+          audio.volume = start + (target - start) * t;
+          if (t < 1) requestAnimationFrame(step);
+        }
+
+        requestAnimationFrame(step);
+      }
+
+      function setPlayingState(isPlaying) {
+        if (isPlaying && !audio.muted && audio.volume > 0) {
+          musicControl.classList.add("playing");
+          musicControl.classList.remove("muted");
+          musicIcon.textContent = "❚❚";
+          musicLabel.textContent = "Playing";
+        } else if (!audio.muted && audio.paused) {
+          musicControl.classList.remove("playing");
+          musicControl.classList.remove("muted");
+          musicIcon.textContent = "▶";
+          musicLabel.textContent = "Music";
+        } else if (audio.muted) {
+          musicControl.classList.remove("playing");
+          musicControl.classList.add("muted");
+          musicIcon.textContent = "✕";
+          musicLabel.textContent = "Muted";
+        }
+      }
+
+      function startMusicAutoplay() {
+        if (!audio || audioReady) return;
+
+        audio.volume = 0;
+        audio.muted = false;
+
+        audio.play().then(() => {
+          audioReady = true;
+          fadeVolume(baseVolume, 4000);
+          setPlayingState(true);
+        }).catch(() => {
+          // Autoplay blocked – show gentle hint
+          musicHint.classList.add("visible");
+          setTimeout(() => {
+            musicHint.classList.remove("visible");
+          }, 4500);
+          setPlayingState(false);
+        });
+      }
+
+      // Try to autoplay when page loads
+      window.addEventListener("load", () => {
+        startMusicAutoplay();
+      });
+
+      // Also attempt on first interaction (for mobile)
+      ["click", "touchstart"].forEach(evtName => {
+        window.addEventListener(evtName, () => {
+          if (userInteracted) return;
+          userInteracted = true;
+          if (!audioReady) {
+            startMusicAutoplay();
+          }
+        }, { once: true });
+      });
+
+      musicToggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (!audioReady || audio.paused) {
+          // Start / resume music
+          audio.muted = false;
+          audio.play().then(() => {
+            audioReady = true;
+            fadeVolume(baseVolume, 2000);
+            setPlayingState(true);
+          }).catch(() => {
+            // ignored
+          });
+        } else {
+          // Toggle mute
+          if (audio.muted) {
+            audio.muted = false;
+            fadeVolume(baseVolume, 1000);
+          } else {
+            audio.muted = true;
+          }
+          setPlayingState(!audio.muted && !audio.paused);
+        }
+      });
+
+      window.__fadeMusicTo = function (target, duration) {
+        if (!audio || audio.muted || audio.paused) return;
+        fadeVolume(target, duration);
+      };
+
+      window.__getMusicBaseVolume = function () {
+        return baseVolume;
+      };
+
+      window.__setMusicBaseVolume = function (v) {
+        baseVolume = Math.max(0, Math.min(1, v));
+      };
+    })();
+
+    // --- Intro Typewriter Effect ---
+    (function () {
+      const introElement = document.getElementById("intro-text");
+      if (!introElement) return;
+      const fullText = introElement.getAttribute("data-full-text") || "";
+      introElement.textContent = "";
+
+      const chars = [...fullText];
+      chars.forEach((ch, i) => {
+        const span = document.createElement("span");
+        span.textContent = ch;
+        span.style.transition = "opacity 0.5s ease, filter 0.8s ease, transform 0.8s ease";
+        span.style.transitionDelay = (i * 0.045) + "s";
+        introElement.appendChild(span);
+      });
+
+      requestAnimationFrame(() => {
+        const spans = introElement.querySelectorAll("span");
+        spans.forEach((span) => {
+          span.style.opacity = "1";
+          span.style.filter = "blur(0)";
+          span.style.transform = "translateY(0)";
+        });
+      });
+    })();
+
+    // --- Scroll Reveal Animations ---
+    (function () {
+      const observerOptions = {
+        threshold: 0.18
+      };
+
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll(
+        ".fade-section, .fade-line, .promise-card, .timeline-item, .poem-block, .final-message"
+      ).forEach(el => {
+        revealObserver.observe(el);
+      });
+    })();
+
+    // --- Promise Card Tap Effect (for touch) ---
+    (function () {
+      const cards = document.querySelectorAll(".promise-card");
+      cards.forEach(card => {
+        card.addEventListener("touchstart", () => {
+          card.classList.add("active");
+          setTimeout(() => card.classList.remove("active"), 500);
+        }, { passive: true });
+      });
+    })();
+
+    // --- Final Section Glow & Music Lift ---
+    (function () {
+      const finalSection = document.getElementById("final");
+      if (!finalSection) return;
+
+      const body = document.body;
+
+      const finalObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            body.classList.add("final-intense");
+
+            if (window.__fadeMusicTo && window.__getMusicBaseVolume) {
+              const base = window.__getMusicBaseVolume();
+              const boosted = Math.min(0.9, base + 0.2);
+              window.__fadeMusicTo(boosted, 2800);
+            }
+          } else {
+            body.classList.remove("final-intense");
+
+            if (window.__fadeMusicTo && window.__getMusicBaseVolume) {
+              const base = window.__getMusicBaseVolume();
+              window.__fadeMusicTo(base, 2000);
+            }
+          }
+        });
+      }, { threshold: 0.55 });
+
+      finalObserver.observe(finalSection);
+    })();
+  </script>
+</body>
+</html>

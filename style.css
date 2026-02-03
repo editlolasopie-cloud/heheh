@@ -1,0 +1,86 @@
+/* ===== LOVE2 THEME OVERRIDE : SILVER + OLIVE ===== */
+#love2-section {
+    background: linear-gradient(
+        135deg,
+        #e5e4e2 0%,
+        #c0c0c0 50%,
+        #b8b78b 100%
+    );
+    color: #111 !important;
+}
+
+/* remove dark background feel */
+.love2-content body,
+.love2-content .romantic-bg {
+    background: transparent !important;
+}
+
+/* main cards / slides */
+.love2-content .slide {
+    background: rgba(255, 255, 255, 0.85) !important;
+    border: 1px solid rgba(128, 128, 0, 0.3);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+/* headings */
+.love2-content .title,
+.love2-content .slide-title {
+    background: none !important;
+    color: #556b2f !important; /* olive dark */
+}
+
+/* all normal text */
+.love2-content p,
+.love2-content span,
+.love2-content div,
+.love2-content label {
+    color: #111 !important;
+}
+
+/* highlighted text */
+.love2-content .highlight,
+.love2-content .subtitle {
+    color: #556b2f !important;
+}
+
+/* cards & boxes */
+.love2-content .simple-card,
+.love2-content .game-box,
+.love2-content .bengali-line {
+    background: rgba(192, 192, 192, 0.35) !important;
+    border-left: 4px solid #808000;
+    color: #111 !important;
+}
+
+/* inputs */
+.love2-content input {
+    background: rgba(255, 255, 255, 0.9) !important;
+    color: #111 !important;
+    border: 1px solid #808000;
+}
+
+/* buttons */
+.love2-content .nav-btn {
+    background: rgba(128, 128, 0, 0.15) !important;
+    border: 1px solid #808000;
+    color: #111 !important;
+}
+
+.love2-content .nav-btn:hover {
+    background: rgba(128, 128, 0, 0.25) !important;
+}
+
+/* dots */
+.love2-content .dot.active {
+    background: #808000 !important;
+}
+
+/* music player */
+.love2-content .music-player {
+    background: rgba(255,255,255,0.8) !important;
+    border: 1px solid #808000;
+}
+
+.love2-content .music-btn {
+    color: #556b2f !important;
+}
